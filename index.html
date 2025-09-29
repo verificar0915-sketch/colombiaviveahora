@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Promociones de Vuelo</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Montserrat', sans-serif;
+      background: url('https://cdn.pixabay.com/photo/2021/07/31/12/26/plane-6511877_1280.jpg') no-repeat center center fixed;
+      background-size: cover;
+      color: #000;
+    }
+
+    .overlay {
+      display: none;
+    }
+
+    header {
+      background-color: rgba(0, 0, 0, 0.8);
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 2rem;
+      font-weight: bold;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      color: white;
+    }
+
+    .flag {
+      display: block;
+      margin: 1rem auto 0 auto;
+      width: 60px;
+      height: auto;
+    }
+
+    .hero {
+      background-color: rgba(0, 0, 0, 0.3);
+      padding: 6rem 2rem 3rem 2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      color: #fff;
+      text-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+      animation: fadeInDown 1s ease;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      color: #f0f0f0;
+      animation: fadeInUp 1.2s ease;
+    }
+
+    .cta-button {
+      background: linear-gradient(135deg, #0078ff, #004d99);
+      color: white;
+      padding: 1.8rem 3.5rem;
+      font-size: 1.9rem;
+      border: none;
+      border-radius: 45px;
+      cursor: pointer;
+      font-weight: bold;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      transition: transform 0.3s ease, background 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      animation: fadeIn 2s ease;
+    }
+
+    .cta-button:hover {
+      background: linear-gradient(135deg, #0099ff, #003366);
+      transform: scale(1.1);
+    }
+
+    .destinos {
+      background-color: rgba(255, 255, 255, 0.2);
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .destinos h2 {
+      margin-bottom: 1.5rem;
+    }
+
+    .ciudades {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .ciudad {
+      background-color: rgba(255, 255, 255, 0.3);
+      padding: 1rem 1.5rem;
+      border-radius: 10px;
+      font-weight: bold;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+      padding: 3rem;
+      background-color: rgba(0, 0, 0, 0.4);
+      color: white;
+    }
+
+    .feature {
+      background-color: rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: transform 0.3s;
+    }
+
+    .feature:hover {
+      transform: translateY(-5px);
+    }
+
+    .feature i {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #00d9ff;
+    }
+
+    .testimonios {
+      padding: 3rem 1.5rem;
+      background-color: rgba(255, 255, 255, 0.2);
+      text-align: center;
+    }
+
+    .testimonios h2 {
+      margin-bottom: 2rem;
+    }
+
+    .testimonio {
+      margin: 1rem auto;
+      max-width: 600px;
+      background-color: rgba(255, 255, 255, 0.3);
+      padding: 1rem;
+      border-radius: 10px;
+    }
+
+    .video-section {
+      padding: 3rem 1.5rem;
+      background-color: rgba(0, 0, 0, 0.5);
+      text-align: center;
+      color: white;
+    }
+
+    .video-section h2 {
+      margin-bottom: 1.5rem;
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      max-width: 100%;
+      background: #000;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .additional-options {
+      padding: 3rem 1.5rem;
+      background-color: rgba(255, 255, 255, 0.2);
+      text-align: center;
+    }
+
+    .additional-options h2 {
+      margin-bottom: 2rem;
+    }
+
+    .options-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 1rem;
+    }
+
+    .options-buttons a {
+      padding: 1rem 2rem;
+      background-color: #0078ff;
+      color: white;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    .options-buttons a:hover {
+      background-color: #005bb5;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      background-color: rgba(0, 0, 0, 0.5);
+      font-size: 0.9rem;
+      color: white;
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+      .cta-button {
+        font-size: 1.2rem;
+        padding: 1rem 2rem;
+      }
+    }
+
+    @keyframes fadeInDown {
+      0% { opacity: 0; transform: translateY(-20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; }
+      100% { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    Ofertas de Vuelos Nacionales
+    <img class="flag" src="https://flagcdn.com/w320/co.png" alt="Bandera de Colombia">
+  </header>
+
+  <section class="hero">
+    <h1>¡Vuela a todo Colombia desde $49.900!</h1>
+    <p>Reserva ahora y explora los mejores destinos.</p>
+    <a href="#" class="cta-button"><i class="fas fa-plane"></i> Reserva ahora !</a>
+  </section>
+
+  <section class="destinos">
+    <h2>Principales destinos</h2>
+    <div class="ciudades">
+      <div class="ciudad">Bogotá</div>
+      <div class="ciudad">Medellín</div>
+      <div class="ciudad">Cali</div>
+      <div class="ciudad">Cartagena</div>
+      <div class="ciudad">Barranquilla</div>
+      <div class="ciudad">Santa Marta</div>
+      <div class="ciudad">Pereira</div>
+      <div class="ciudad">Bucaramanga</div>
+    </div>
+  </section>
+
+  <!-- Secciones adicionales omitidas por brevedad -->
+</body>
+</html>
